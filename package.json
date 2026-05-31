@@ -1,0 +1,29 @@
+{
+  "name": "ecommerce-monorepo",
+  "version": "1.0.0",
+  "description": "E-commerce Full Stack Application",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "build": "npm run build --workspaces",
+    "start": "npm start --workspaces",
+    "dev": "concurrently -k -n backend,frontend -c blue,magenta \"npm run dev -w ecommerce-backend\" \"npm run dev -w ecommerce-frontend\"",
+    "dev:backend": "npm run dev -w ecommerce-backend",
+    "dev:frontend": "npm run dev -w ecommerce-frontend",
+    "lint": "npm run lint --workspaces",
+    "format": "npm run format --workspaces",
+    "type-check": "npm run type-check --workspaces",
+    "docker:postgres": "docker compose up postgres -d && node -e \"console.log('\\n  [PostgreSQL no ar]\\n  Database:  localhost:5432\\n\\n  Agora rode em outro terminal:\\n  npm run dev\\n\\n  Frontend:  http://localhost:3000\\n  Backend:   http://localhost:3001\\n  Swagger:   http://localhost:3001/api/docs\\n')\"",
+    "seed": "npm run seed -w ecommerce-backend",
+    "test:e2e": "npm run test:e2e -w ecommerce-backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "husky": "^9.0.0",
+    "lint-staged": "^15.2.0"
+  }
+}
